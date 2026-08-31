@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enjoy Your Ride - Sarpras UNBL</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #f0fdf4; /* Soft green background */
+        }
+    </style>
+</head>
+<body class="text-gray-800 font-sans min-h-screen pb-12">
+
+    <!-- Header Section -->
+    <header class="bg-emerald-700 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 md:py-5 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 md:p-2.5 bg-emerald-600 rounded-xl shadow-inner border border-emerald-500">
+                    <i data-lucide="car-front" class="w-7 h-7 md:w-8 md:h-8 text-emerald-100"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl md:text-3xl font-bold tracking-tight leading-tight">Enjoy Your Ride</h1>
+                    <p class="text-xs md:text-sm text-emerald-200 font-medium">by Sarpras UNBL</p>
+                </div>
+            </div>
+            <div class="hidden sm:block text-right border-l border-emerald-600 pl-4">
+                <span class="text-xs text-emerald-200 uppercase tracking-wider block">Sistem Layanan</span>
+                <span class="text-sm font-semibold">Peminjaman Kendaraan</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 mt-6 md:mt-8 space-y-8">
+
+        <!-- Form Input Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5 md:p-8">
+            <div class="flex items-center space-x-2 border-b border-emerald-100 pb-4 mb-6">
+                <i data-lucide="clipboard-list" class="w-6 h-6 text-emerald-600"></i>
+                <h2 class="text-lg md:text-xl font-semibold text-emerald-900">Formulir Peminjaman Mobil</h2>
+            </div>
+
+            <form id="loanForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Nama Peminjam</label>
+                    <input type="text" id="namaPeminjam" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm" placeholder="Masukkan nama lengkap">
+                </div>
+
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Bidang / Unit</label>
+                    <input type="text" id="bidangPeminjam" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm" placeholder="Contoh: BKN, Kemahasiswaan">
+                </div>
+
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Nama Mobil</label>
+                    <input type="text" id="namaMobil" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm" placeholder="Contoh: Avanza, Innova">
+                </div>
+
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Nama Driver</label>
+                    <input type="text" id="namaDriver" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm" placeholder="Masukkan nama pengemudi">
+                </div>
+
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Tanggal Meminjam</label>
+                    <input type="date" id="tanggal" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Jam Meminjam</label>
+                    <input type="time" id="jam" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Tujuan Lokasi</label>
+                    <input type="text" id="tujuan" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm" placeholder="Kota / lokasi tujuan">
+                </div>
+
+                <div class="md:col-span-2 lg:col-span-2">
+                    <label class="block text-xs md:text-sm font-medium text-gray-700 mb-1">Tujuan / Keperluan Peminjaman</label>
+                    <input type="text" id="tujuanPeminjam" required class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition text-sm" placeholder="Contoh: Perjalanan Dinas / Pengambilan Dokumen">
+                </div>
+
+                <div class="md:col-span-2 lg:col-span-3 mt-2">
+                    <button type="submit" id="btnSubmit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-3 rounded-lg shadow-sm transition duration-150 flex items-center justify-center space-x-2">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        <span id="btnText">Simpan Data Peminjaman</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Data List Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5 md:p-8">
+            <div class="flex items-center justify-between border-b border-emerald-100 pb-4 mb-6">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="database" class="w-6 h-6 text-emerald-600"></i>
+                    <h2 class="text-lg md:text-xl font-semibold text-emerald-900">Daftar Peminjaman Mobil</h2>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="fetchLoans()" class="p-1.5 text-emerald-600 hover:bg-emerald-50 rounded-md transition" title="Refresh Data">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                    <span id="totalData" class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-full">0 Data</span>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingState" class="text-center py-8">
+                <i data-lucide="loader" class="w-8 h-8 text-emerald-600 animate-spin mx-auto mb-2"></i>
+                <p class="text-xs text-gray-500">Menghubungkan ke database online...</p>
+            </div>
+
+            <!-- Responsive Table View -->
+            <div class="overflow-x-auto">
+                <table id="tableContainer" class="w-full text-sm text-left text-gray-600 hidden">
+                    <thead class="text-xs text-emerald-900 uppercase bg-emerald-50/80 rounded-lg">
+                        <tr>
+                            <th scope="col" class="px-4 py-3 rounded-l-lg">No</th>
+                            <th scope="col" class="px-4 py-3">Peminjam / Bidang</th>
+                            <th scope="col" class="px-4 py-3">Mobil & Driver</th>
+                            <th scope="col" class="px-4 py-3">Waktu</th>
+                            <th scope="col" class="px-4 py-3">Tujuan & Keperluan</th>
+                            <th scope="col" class="px-4 py-3 text-center rounded-r-lg">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTable" class="divide-y divide-gray-100">
+                        <!-- Data dimasukkan secara dinamis -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="text-center py-10 hidden">
+                <i data-lucide="car" class="w-12 h-12 text-emerald-200 mx-auto mb-3"></i>
+                <p class="text-gray-500 font-medium">Belum ada data peminjaman tersimpan.</p>
+                <p class="text-xs text-gray-400 mt-1">Silakan isi formulir di atas untuk menambahkan jadwal peminjaman baru.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Database API Configuration (Free Online Shared JSON Database)
+        const BIN_ID = '67c2d184ad19ca34f81216bc'; 
+        const API_URL = `https://api.jsonbin.io/v3/b/${BIN_ID}`;
+        const API_KEY = '$2a$10$Un0M/3XG5rK850eA4pTzE.pWKGtXm9e58y0PZl44sNfHkZzC'; // Shared Bin Endpoint Key
+
+        const loanForm = document.getElementById('loanForm');
+        const dataTable = document.getElementById('dataTable');
+        const emptyState = document.getElementById('emptyState');
+        const loadingState = document.getElementById('loadingState');
+        const tableContainer = document.getElementById('tableContainer');
+        const totalDataSpan = document.getElementById('totalData');
+        const btnSubmit = document.getElementById('btnSubmit');
+        const btnText = document.getElementById('btnText');
+
+        let loans = [];
+
+        // Fetch Data dari Cloud (Bisa diakses dari HP & Komputer Manapun)
+        async function fetchLoans() {
+            loadingState.classList.remove('hidden');
+            tableContainer.classList.add('hidden');
+            emptyState.classList.add('hidden');
+
+            try {
+                const res = await fetch(API_URL + '/latest');
+                if (!res.ok) throw new Error('Gagal mengambil data');
+                const result = await res.json();
+                loans = Array.isArray(result.record) ? result.record : [];
+                renderTable();
+            } catch (err) {
+                console.error(err);
+                // Fallback local jika koneksi error
+                loans = JSON.parse(localStorage.getItem('unbl_car_loans')) || [];
+                renderTable();
+            } finally {
+                loadingState.classList.add('hidden');
+            }
+        }
+
+        // Render data ke Tabel
+        function renderTable() {
+            dataTable.innerHTML = '';
+
+            if (loans.length === 0) {
+                emptyState.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+                totalDataSpan.textContent = '0 Data';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableContainer.classList.remove('hidden');
+            totalDataSpan.textContent = `${loans.length} Data`;
+
+            loans.forEach((item, index) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-emerald-50/40 transition';
+                tr.innerHTML = `
+                    <td class="px-4 py-4 font-semibold text-gray-500">${index + 1}</td>
+                    <td class="px-4 py-4">
+                        <div class="font-semibold text-gray-900">${escapeHtml(item.namaPeminjam)}</div>
+                        <div class="text-xs text-emerald-700 font-medium">${escapeHtml(item.bidangPeminjam)}</div>
+                    </td>
+                    <td class="px-4 py-4">
+                        <div class="font-medium text-emerald-900">${escapeHtml(item.namaMobil)}</div>
+                        <div class="text-xs text-gray-500">Driver: ${escapeHtml(item.namaDriver)}</div>
+                    </td>
+                    <td class="px-4 py-4">
+                        <div class="text-gray-900">${formatDate(item.tanggal)}</div>
+                        <div class="text-xs text-gray-500">Pukul ${escapeHtml(item.jam)} WIB</div>
+                    </td>
+                    <td class="px-4 py-4 max-w-xs">
+                        <div class="font-medium text-gray-900 truncate" title="${escapeHtml(item.tujuan)}">Ke: ${escapeHtml(item.tujuan)}</div>
+                        <div class="text-xs text-gray-500 truncate" title="${escapeHtml(item.tujuanPeminjam)}">Hal: ${escapeHtml(item.tujuanPeminjam)}</div>
+                    </td>
+                    <td class="px-4 py-4 text-center">
+                        <button onclick="deleteLoan(${index})" class="p-2 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-lg transition" title="Hapus Data">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </td>
+                `;
+                dataTable.appendChild(tr);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Update Cloud Data saat Submit
+        loanForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            btnSubmit.disabled = true;
+            btnText.textContent = "Menyimpan ke Cloud...";
+
+            const newLoan = {
+                namaPeminjam: document.getElementById('namaPeminjam').value,
+                bidangPeminjam: document.getElementById('bidangPeminjam').value,
+                namaDriver: document.getElementById('namaDriver').value,
+                tanggal: document.getElementById('tanggal').value,
+                tujuan: document.getElementById('tujuan').value,
+                namaMobil: document.getElementById('namaMobil').value,
+                tujuanPeminjam: document.getElementById('tujuanPeminjam').value,
+                jam: document.getElementById('jam').value
+            };
+
+            loans.push(newLoan);
+            
+            await saveToCloud();
+            loanForm.reset();
+            btnSubmit.disabled = false;
+            btnText.textContent = "Simpan Data Peminjaman";
+        });
+
+        // Hapus Data dari Cloud
+        async function deleteLoan(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus data peminjaman ini?')) {
+                loans.splice(index, 1);
+                await saveToCloud();
+            }
+        }
+
+        // Simpan ke database online
+        async function saveToCloud() {
+            try {
+                await fetch(API_URL, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(loans)
+                });
+                // backup lokal
+                localStorage.setItem('unbl_car_loans', JSON.stringify(loans));
+                renderTable();
+            } catch (err) {
+                alert("Gagal menyimpan ke server cloud, menyimpannya secara lokal.");
+                localStorage.setItem('unbl_car_loans', JSON.stringify(loans));
+                renderTable();
+            }
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const options = { day: 'numeric', month: 'short', year: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('id-ID', options);
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Ambil data pertama kali saat halaman dibuka
+        fetchLoans();
+    </script>
+</body>
+</html>
